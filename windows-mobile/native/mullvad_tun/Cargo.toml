@@ -1,0 +1,26 @@
+[package]
+name = "mullvad_tun"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+gotatun = { version = "0.8.2", default-features = false, features = ["rustcrypto"] }
+bytes = "1.11"
+rand_core = { version = "0.6.4", features = ["getrandom"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+panic = "abort"
+
+# GotaTun with a pure Rust crypto backend added (see ../gotatun/src/crypto.rs).
+[patch.crates-io]
+gotatun = { path = "../gotatun" }
+
+# A workspace of its own: this crate is built apart from the rest of the repository
+# (nightly toolchain, build-std, a tier 3 target).
+[workspace]
