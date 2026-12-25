@@ -1,0 +1,39 @@
+<Page
+    x:Class="MullvadVpn.Views.LeakCheckPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource DarkBlueBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Background="{StaticResource DarkBlueBrush}" Padding="4,4,16,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="&#xE72B;" Style="{StaticResource HeaderButton}" Click="OnBackClick"
+                    AutomationProperties.Name="Back" />
+            <TextBlock Grid.Column="1" Text="Leak check" Style="{StaticResource PageTitle}" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,0,32">
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Each button opens one of Mullvad's connection checks in the browser. Windows routes this app's own connections differently from other apps', so only a check run outside the app shows what the rest of the phone sends. Run them while connected." />
+
+                <Button Content="Check IPv4 address" Style="{StaticResource AppButton}" Margin="16,16,16,0"
+                        HorizontalAlignment="Stretch" Click="OnIpv4Click" />
+                <Button Content="Check IPv6 address" Style="{StaticResource AppButton}" Margin="16,12,16,0"
+                        HorizontalAlignment="Stretch" Click="OnIpv6Click" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Each should say that you are connected to Mullvad and name the server. The IPv6 check not loading at all is fine: it means nothing leaves the phone over IPv6." />
+
+                <Button Content="Check DNS" Style="{StaticResource AppButton}" Margin="16,16,16,0"
+                        HorizontalAlignment="Stretch" Click="OnDnsClick" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Should say that you are using Mullvad DNS. With a custom DNS server set it won't, and that is expected. Run it a few times: each run looks up a new name and can go through a different DNS server." />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

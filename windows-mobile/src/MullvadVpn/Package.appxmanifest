@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:mp="http://schemas.microsoft.com/appx/2014/phone/manifest"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap mp rescap">
+  <Identity Name="MullvadVpn.W10M" Publisher="CN=Starkka15" Version="0.1.0.19" />
+  <mp:PhoneIdentity PhoneProductId="3B6C5E0A-9F1D-4C57-8E2B-7A4D1C9E6F30" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
+  <Properties>
+    <DisplayName>Mullvad VPN (unofficial)</DisplayName>
+    <PublisherDisplayName>Starkka15</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Universal" MinVersion="10.0.15063.0" MaxVersionTested="10.0.16299.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="x-generate" />
+  </Resources>
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="MullvadVpn.App" ResourceGroup="app">
+      <uap:VisualElements DisplayName="Mullvad VPN"
+                          Square150x150Logo="Assets\Square150x150Logo.png"
+                          Square44x44Logo="Assets\Square44x44Logo.png"
+                          Description="Unofficial Mullvad VPN client for Windows 10 Mobile"
+                          BackgroundColor="#192E45">
+        <uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" ShortName="Mullvad VPN" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#192E45" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- The VPN plug-in: Windows starts this task when the app's VPN profile connects.
+             VPN tasks must run in the app's own executable, not the shared task host. -->
+        <Extension Category="windows.backgroundTasks" Executable="$targetnametoken$.exe" EntryPoint="MullvadVpn.Tunnel.VpnTask" ResourceGroup="tunnel">
+          <BackgroundTasks>
+            <uap:Task Type="vpnClient" />
+          </BackgroundTasks>
+        </Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="networkingVpnProvider" />
+  </Capabilities>
+  <Extensions>
+    <!-- Like Mullvad's own apps, trust only Let's Encrypt's root (ISRG Root X1) for the
+         connections the app itself makes, which all go to Mullvad. -->
+    <Extension Category="windows.certificates">
+      <Certificates>
+        <Certificate StoreName="Root" Content="Assets\isrg-root-x1.cer" />
+        <TrustFlags ExclusiveTrust="true" />
+      </Certificates>
+    </Extension>
+  </Extensions>
+</Package>

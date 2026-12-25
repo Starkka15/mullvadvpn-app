@@ -1,0 +1,76 @@
+<Page
+    x:Class="MullvadVpn.Views.VpnSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource DarkBlueBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid Background="{StaticResource DarkBlueBrush}" Padding="4,4,16,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Button Content="&#xE72B;" Style="{StaticResource HeaderButton}" Click="OnBackClick"
+                    AutomationProperties.Name="Back" />
+            <TextBlock Grid.Column="1" Text="VPN settings" Style="{StaticResource PageTitle}" />
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="0,0,0,32">
+                <ToggleSwitch x:Name="KillSwitchSwitch" Header="Kill switch (always-on VPN)" Margin="16,8,16,0" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Windows connects the tunnel by itself when the phone starts and when the network changes, and keeps it until you disconnect here. While the tunnel is up but can't reach Mullvad, traffic is blocked rather than sent outside it. Windows 10 Mobile can't block traffic in the moments before the tunnel is up, so a short gap remains at startup and when the connection is restarted." />
+
+                <ToggleSwitch x:Name="AllowLanSwitch" Header="Local network sharing" Margin="16,8,16,0" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Lets the phone reach other devices on the same network, such as printers and media players, while connected." />
+
+                <TextBlock Text="DNS CONTENT BLOCKERS" Style="{StaticResource SectionTitle}" />
+                <ToggleSwitch x:Name="BlockAdsSwitch" Header="Ads" Margin="16,0" />
+                <ToggleSwitch x:Name="BlockTrackersSwitch" Header="Trackers" Margin="16,0" />
+                <ToggleSwitch x:Name="BlockMalwareSwitch" Header="Malware" Margin="16,0" />
+                <ToggleSwitch x:Name="BlockGamblingSwitch" Header="Gambling" Margin="16,0" />
+                <ToggleSwitch x:Name="BlockAdultSwitch" Header="Adult content" Margin="16,0" />
+                <ToggleSwitch x:Name="BlockSocialSwitch" Header="Social media" Margin="16,0" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Blocking is done by Mullvad's DNS servers. It doesn't apply while a custom DNS server is in use." />
+
+                <TextBlock Text="CUSTOM DNS" Style="{StaticResource SectionTitle}" />
+                <ToggleSwitch x:Name="CustomDnsSwitch" Header="Use custom DNS server" Margin="16,0"
+                              Toggled="OnCustomDnsToggled" />
+                <TextBox x:Name="CustomDnsBox" Margin="16,4,16,0" PlaceholderText="For example 9.9.9.9, 1.1.1.1"
+                         InputScope="Url" />
+                <TextBlock x:Name="CustomDnsError" Style="{StaticResource Hint}" Foreground="{StaticResource RedBrush}"
+                           Visibility="Collapsed" />
+
+                <TextBlock Text="MULTIHOP" Style="{StaticResource SectionTitle}" />
+                <ToggleSwitch x:Name="MultihopSwitch" Header="Enable multihop" Margin="16,0"
+                              Toggled="OnMultihopToggled" />
+                <TextBlock Style="{StaticResource Hint}"
+                           Text="Routes your traffic through two servers instead of one: it enters Mullvad at the entry location and leaves at the location you connect to. This makes it harder to trace, at the cost of speed." />
+                <Button x:Name="EntryButton" Style="{StaticResource RowButton}" Click="OnEntryClick">
+                    <Grid>
+                        <TextBlock x:Name="EntryText" Text="Entry location" TextTrimming="CharacterEllipsis"
+                                   Margin="0,0,24,0" />
+                        <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="14"
+                                   HorizontalAlignment="Right" VerticalAlignment="Center" />
+                    </Grid>
+                </Button>
+
+                <TextBlock Text="WIREGUARD" Style="{StaticResource SectionTitle}" />
+                <TextBox x:Name="PortBox" Header="Port" Margin="16,0" PlaceholderText="Automatic" InputScope="Number"
+                         MaxLength="5" />
+                <TextBlock x:Name="PortHint" Style="{StaticResource Hint}" />
+                <TextBox x:Name="MtuBox" Header="MTU" Margin="16,8,16,0" PlaceholderText="Default (1280)"
+                         InputScope="Number" MaxLength="4" />
+                <TextBlock x:Name="MtuHint" Style="{StaticResource Hint}"
+                           Text="Valid range: 1280 - 1420. Leave empty for the default." />
+
+                <TextBlock Style="{StaticResource Hint}" Margin="16,24,16,0"
+                           Text="Changes take effect when you leave this page; if the VPN is connected it reconnects." />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Page>

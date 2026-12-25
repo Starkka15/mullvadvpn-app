@@ -1,0 +1,11 @@
+bin/
+obj/
+target/
+.vs/
+*.user
+*.pfx
+*.appx
+AppXLayoutARM/
+AppPackages/
+BundleArtifacts/
+Dependencies/

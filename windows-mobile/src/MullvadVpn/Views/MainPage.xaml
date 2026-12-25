@@ -1,0 +1,74 @@
+<Page
+    x:Class="MullvadVpn.Views.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="{StaticResource DarkBlueBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Red while unsecured, green once Windows is connecting or connected. -->
+        <Grid x:Name="Header" Background="{StaticResource RedBrush}" Padding="16,4,4,4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Text="MULLVAD VPN" FontSize="22" FontWeight="Bold" VerticalAlignment="Center"
+                       Foreground="{StaticResource White80Brush}" />
+            <Button Grid.Column="1" Content="&#xE77B;" Style="{StaticResource HeaderButton}" Click="OnAccountClick"
+                    AutomationProperties.Name="Account" />
+            <Button Grid.Column="2" Content="&#xE713;" Style="{StaticResource HeaderButton}" Click="OnSettingsClick"
+                    AutomationProperties.Name="Settings" />
+        </Grid>
+
+        <!-- What needs the user's attention: no time left, a failed connection. -->
+        <Border x:Name="Banner" Grid.Row="1" Background="{StaticResource DarkerBlueBrush}" Padding="16,12"
+                Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock x:Name="BannerTitle" FontSize="14" FontWeight="Bold" Foreground="{StaticResource YellowBrush}" />
+                <TextBlock x:Name="BannerText" FontSize="14" TextWrapping="Wrap" Foreground="{StaticResource White80Brush}" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Margin="24,0,24,24">
+            <ProgressRing x:Name="Busy" Width="40" Height="40" HorizontalAlignment="Left" Margin="0,0,0,16"
+                          Foreground="White" />
+            <TextBlock x:Name="StatusText" FontSize="16" FontWeight="Bold" Foreground="{StaticResource RedBrush}"
+                       Text="UNSECURED CONNECTION" />
+            <TextBlock x:Name="CountryText" FontSize="34" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock x:Name="CityText" FontSize="34" FontWeight="Bold" TextWrapping="Wrap" />
+            <TextBlock x:Name="RelayText" FontSize="16" Margin="0,8,0,0" TextWrapping="Wrap"
+                       Foreground="{StaticResource White80Brush}" />
+            <TextBlock x:Name="InText" FontSize="14" Foreground="{StaticResource White60Brush}" />
+            <TextBlock x:Name="OutText" FontSize="14" Foreground="{StaticResource White60Brush}" />
+            <TextBlock x:Name="TrafficText" FontSize="14" Foreground="{StaticResource White60Brush}" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="3" Margin="24,0,24,24">
+            <Button x:Name="LocationButton" Style="{StaticResource RowButton}" Click="OnLocationClick">
+                <Grid>
+                    <TextBlock x:Name="LocationText" Text="Switch location" TextTrimming="CharacterEllipsis"
+                               Margin="0,0,24,0" />
+                    <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="14" HorizontalAlignment="Right"
+                               VerticalAlignment="Center" />
+                </Grid>
+            </Button>
+            <Grid Margin="0,16,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Button x:Name="ConnectButton" Content="Secure my connection" Style="{StaticResource GreenButton}"
+                        Click="OnConnectClick" />
+                <Button x:Name="ReconnectButton" Grid.Column="1" Content="&#xE72C;" Margin="8,0,0,0" MinWidth="56"
+                        FontFamily="Segoe MDL2 Assets" FontWeight="Normal" Style="{StaticResource RedButton}"
+                        Click="OnReconnectClick" Visibility="Collapsed" AutomationProperties.Name="Reconnect" />
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Page>
